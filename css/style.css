@@ -1,0 +1,476 @@
+/* ================================
+   CSS VARIABLES
+================================ */
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e293b;
+    --background-color: #ffffff;
+    --text-color: #1e293b;
+    --card-color: #f8fafc;
+    --border-color: #dbe3ef;
+    --accent-color: #38bdf8;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+
+/* ================================
+   LIGHT MODE
+================================ */
+
+body.light-mode {
+    --primary-color: #2563eb;
+    --secondary-color: #1e293b;
+    --background-color: #ffffff;
+    --text-color: #1e293b;
+    --card-color: #f8fafc;
+    --border-color: #dbe3ef;
+    --accent-color: #38bdf8;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+
+/* ================================
+   DARK MODE
+================================ */
+
+body.dark-mode {
+    --primary-color: #60a5fa;
+    --secondary-color: #e2e8f0;
+    --background-color: #0f172a;
+    --text-color: #e2e8f0;
+    --card-color: #1e293b;
+    --border-color: #334155;
+    --accent-color: #38bdf8;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+
+/* ================================
+   RESET
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+header {
+    background-color: var(--background-color);
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+
+/* ================================
+   NAVIGATION - FLEXBOX
+================================ */
+
+nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+nav a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+
+/* ================================
+   THEME TOGGLE
+================================ */
+
+#theme-toggle {
+    padding: 8px 12px;
+    font-size: 18px;
+    background-color: var(--card-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.05);
+    background-color: var(--primary-color);
+    color: white;
+}
+
+
+/* ================================
+   MAIN CONTENT
+================================ */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+
+/* ================================
+   SECTIONS
+================================ */
+
+section {
+    text-align: center;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: var(--secondary-color);
+}
+
+h2 {
+    color: var(--primary-color);
+}
+
+
+/* ================================
+   HOME BUTTON
+================================ */
+
+section > a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+section > a:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+
+/* ================================
+   SKILLS - CSS GRID
+================================ */
+
+section ul {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+
+    text-align: left;
+    list-style: none;
+}
+
+section li {
+    padding: 15px 18px;
+    background-color: var(--card-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--shadow-color);
+
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+section li::before {
+    content: "•";
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+
+/* ================================
+   PROJECT GRID - CSS GRID
+================================ */
+
+.projects-grid {
+    display: grid;
+
+    /* Mobile-first */
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    width: 100%;
+}
+
+
+/* ================================
+   PROJECT CARDS
+================================ */
+
+.project-card {
+    padding: 25px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px var(--shadow-color);
+
+    text-align: left;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+.project-card h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+.project-card p {
+    margin: 12px 0;
+}
+
+.project-card strong {
+    color: var(--secondary-color);
+}
+
+
+/* ================================
+   CONTACT FORM
+================================ */
+
+form {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 30px auto;
+
+    padding: 25px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px var(--shadow-color);
+
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+form div {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+form label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+
+    color: var(--secondary-color);
+}
+
+form input,
+form textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    font-size: 16px;
+
+    font-family: inherit;
+
+    color: var(--text-color);
+
+    background-color: var(--background-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+}
+
+form textarea {
+    min-height: 150px;
+
+    resize: vertical;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: 3px solid rgba(56, 189, 248, 0.3);
+
+    border-color: var(--primary-color);
+}
+
+form button {
+    padding: 12px 25px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    color: white;
+
+    background-color: var(--primary-color);
+
+    border: none;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: opacity 0.3s ease;
+}
+
+form button:hover {
+    opacity: 0.85;
+}
+
+form button:focus {
+    outline: 3px solid rgba(56, 189, 248, 0.4);
+
+    outline-offset: 2px;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+    text-align: center;
+
+    padding: 25px;
+
+    margin-top: 40px;
+
+    background-color: var(--card-color);
+
+    border-top: 1px solid var(--border-color);
+
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media (min-width: 600px) {
+
+    nav {
+        flex-direction: row;
+
+        justify-content: center;
+
+        gap: 30px;
+    }
+
+    main {
+        padding: 70px 30px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    section ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ================================
+   DESKTOP
+================================ */
+
+@media (min-width: 900px) {
+
+    header {
+        padding: 25px;
+    }
+
+    nav {
+        gap: 40px;
+    }
+
+    main {
+        padding: 80px 40px;
+    }
+
+    h1 {
+        font-size: 46px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 30px;
+    }
+
+    .project-card {
+        padding: 30px;
+    }
+
+}
+
+
+/* ================================
+   LARGE SCREENS
+================================ */
+
+@media (min-width: 1200px) {
+
+    main {
+        max-width: 1200px;
+    }
+
+}

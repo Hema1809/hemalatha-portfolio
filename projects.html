@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Projects created by Hemalatha, including EcoMed and other software development projects.">
+
+    <meta name="author" content="Hemalatha">
+
+    <title>Projects | Hemalatha</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header>
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html" aria-current="page">Projects</a>
+            <a href="contact.html">Contact</a>
+
+            <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="projects-section" aria-labelledby="projects-heading">
+
+            <h1 id="projects-heading">My Projects</h1>
+
+            <!-- CSS Grid Container -->
+            <div class="projects-grid">
+
+                <!-- Project 1 -->
+                <article class="project-card">
+
+                    <h2>
+                        EcoMed – Intelligent Green Hospital Management System
+                    </h2>
+
+                    <p>
+                        EcoMed is an intelligent hospital sustainability platform
+                        designed to reduce resource wastage and environmental impact.
+                    </p>
+
+                    <p>
+                        The system monitors resource consumption, predicts inventory
+                        demand, detects overstock and medicine expiry risks, and
+                        provides smart reorder recommendations.
+                    </p>
+
+                    <p>
+                        <strong>Technologies:</strong>
+                        Python, Streamlit, MongoDB, Node.js,
+                        Express.js and AI/ML.
+                    </p>
+
+                </article>
+
+
+                <!-- Project 2 -->
+                <article class="project-card">
+
+                    <h2>
+                        Personal Portfolio Website
+                    </h2>
+
+                    <p>
+                        A multi-page personal portfolio website built using
+                        semantic HTML5 and accessibility best practices.
+                    </p>
+
+                    <p>
+                        The website showcases my education, technical skills,
+                        projects and contact information.
+                    </p>
+
+                    <p>
+                        <strong>Technologies:</strong>
+                        HTML5 and CSS3.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            &copy; 2026 Hemalatha. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- Theme Toggle Script -->
+    <script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggle.textContent = "☀️";
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
+    } else {
+        document.body.classList.add("light-mode");
+        themeToggle.textContent = "🌙";
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
+    }
+
+    // Toggle theme
+    themeToggle.addEventListener("click", () => {
+
+        if (document.body.classList.contains("dark-mode")) {
+
+            document.body.classList.remove("dark-mode");
+            document.body.classList.add("light-mode");
+
+            themeToggle.textContent = "🌙";
+            themeToggle.setAttribute("aria-label", "Switch to dark mode");
+
+            localStorage.setItem("theme", "light");
+
+        } else {
+
+            document.body.classList.remove("light-mode");
+            document.body.classList.add("dark-mode");
+
+            themeToggle.textContent = "☀️";
+            themeToggle.setAttribute("aria-label", "Switch to light mode");
+
+            localStorage.setItem("theme", "dark");
+        }
+    });
+</script>
+</body>
+
+</html>

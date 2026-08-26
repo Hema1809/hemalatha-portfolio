@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Learn more about Hemalatha, a Computer Science Engineering student interested in AI, web development and problem solving.">
+
+    <meta name="author" content="Hemalatha">
+
+    <title>About | Hemalatha</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html" aria-current="page">About</a>
+
+            <a href="skills.html">Skills</a>
+
+            <a href="projects.html">Projects</a>
+
+            <a href="contact.html">Contact</a>
+
+            <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section aria-labelledby="about-heading">
+
+            <h1 id="about-heading">
+                About Me
+            </h1>
+
+            <p>
+                I am a Computer Science Engineering student passionate
+                about technology and software development.
+            </p>
+
+            <p>
+                I am interested in Artificial Intelligence, web development
+                and problem solving.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            &copy; 2026 Hemalatha. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggle.textContent = "☀️";
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
+    } else {
+        document.body.classList.add("light-mode");
+        themeToggle.textContent = "🌙";
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
+    }
+
+    // Toggle theme
+    themeToggle.addEventListener("click", () => {
+
+        if (document.body.classList.contains("dark-mode")) {
+
+            document.body.classList.remove("dark-mode");
+            document.body.classList.add("light-mode");
+
+            themeToggle.textContent = "🌙";
+            themeToggle.setAttribute("aria-label", "Switch to dark mode");
+
+            localStorage.setItem("theme", "light");
+
+        } else {
+
+            document.body.classList.remove("light-mode");
+            document.body.classList.add("dark-mode");
+
+            themeToggle.textContent = "☀️";
+            themeToggle.setAttribute("aria-label", "Switch to light mode");
+
+            localStorage.setItem("theme", "dark");
+        }
+    });
+</script>
+</body>
+
+</html>
